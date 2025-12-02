@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rocky Sales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --neon-purple:#9d4edd;
+  --neon-pink:#ff1493;
+  --neon-blue:#00d4ff;
+  --neon-yellow:#e6c700;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Segoe UI',sans-serif;background:#0f0f0f;color:#fff;min-height:100%;scroll-behavior:smooth}
+
+/* ***** FULL-PAGE NEON GLOW ***** */
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(45deg,var(--neon-blue),var(--neon-purple),var(--neon-yellow),var(--neon-pink),var(--neon-blue));
+  background-size:400% 400%;
+  animation:glow 8s linear infinite;
+}
+@keyframes glow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ***** HEADER (hides when pet opened) ***** */
+#site-header{text-align:center;padding:40px 20px 10px;background:#0006;position:relative;z-index:1}
+#site-header h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:3px;color:var(--neon-blue);text-shadow:0 0 8px var(--neon-blue),0 0 16px var(--neon-blue),0 0 32px var(--neon-blue);animation:neon-flicker 2s infinite alternate}
+@keyframes neon-flicker{0%,100%{text-shadow:0 0 8px var(--neon-blue),0 0 16px var(--neon-blue),0 0 32px var(--neon-blue);}50%{text-shadow:0 0 4px var(--neon-blue),0 0 8px var(--neon-blue),0 0 16px var(--neon-blue);}}
+
+/* ***** CARDS (button-style, no scroll between) ***** */
+#cards-area{padding:60px 20px 40px;display:flex;flex-direction:column;align-items:center;gap:30px}
+
+/* ***** CARDS with NEON BORDERS ***** */
+.card{
+  width:90%;max-width:350px;background:#1a1a1a;border-radius:15px;
+  cursor:pointer;box-shadow:0 0 12px,0 0 20px inset;overflow:hidden;
+}
+.card.frost{box-shadow:0 0 12px var(--neon-pink),0 0 20px var(--neon-pink) inset}
+.card.neon{box-shadow:0 0 12px var(--neon-purple),0 0 20px var(--neon-purple) inset}
+.card.giraffe{box-shadow:0 0 12px var(--neon-yellow),0 0 20px var(--neon-yellow) inset}
+
+.card-img{
+  width:100%;height:180px;position:relative;overflow:hidden;
+  background-size:cover;background-position:center;
+  animation:snake 10s linear infinite;
+}
+.frost-dragon{background:var(--neon-blue)}
+.neon-shadow{background:var(--neon-purple)}
+.giraffe{background:var(--neon-yellow)}
+
+.card-label{background:#000;padding:12px 15px;text-align:center}
+.card-label h3{margin-bottom:6px;font-size:1.3rem;color:var(--neon-blue)}
+.price{font-size:1.4rem;font-weight:bold;color:#ffd700}
+.giraffe .price{color:#000} /* black on yellow */
+
+@keyframes snake{
+  0%{background-position:100% 100%}
+  100%{background-position:-100% -100%}
+}
+
+/* ***** DETAIL PAGES (full-screen popup) ***** */
+section.detail{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 20px 20px;transform:translateY(100%);transition:.4s ease}
+section.detail.active{transform:translateY(0)}
+.detail h2{margin:20px 0 10px;font-size:2rem}
+.detail p{max-width:600px;line-height:1.6;margin-bottom:15px;font-size:1rem}
+.trust{display:flex;gap:10px;margin:15px 0;flex-wrap:wrap;justify-content:center}
+.badge{border:1px solid;border-radius:8px;padding:6px 12px;font-size:.85rem}
+.buy-btn{margin-top:20px;padding:14px 36px;font-size:1.1rem;font-weight:bold;border:none;border-radius:30px;cursor:pointer;transition:.3s;box-shadow:0 0 16px}
+.discord-btn{margin-top:10px;padding:10px 24px;font-size:1rem;font-weight:bold;border:none;border-radius:25px;cursor:pointer;transition:.3s;box-shadow:0 0 12px}
+.close-btn{margin-top:auto;padding:8px 20px;font-size:.9rem;background:#444;color:#fff;border:none;border-radius:20px;cursor:pointer}
+
+/* ***** COLOURED BACKGROUNDS (centred) ***** */
+.frost-detail{background:linear-gradient(180deg,#0a192f 0%,#172a45 100%)}
+.neon-detail{background:linear-gradient(180deg,#1a0633 0%,#3d0b66 100%)}
+.giraffe-detail{background:linear-gradient(180deg,#1e3c1e 0%,#3d6d3d 100%)}
+
+#frost-detail .buy-btn{background:var(--neon-blue);color:#000;box-shadow:0 0 16px var(--neon-blue)}
+#neon-detail .buy-btn{background:var(--neon-purple);color:#fff;box-shadow:0 0 16px var(--neon-purple)}
+#giraffe-detail .buy-btn{background:var(--neon-yellow);color:#000;box-shadow:0 0 16px var(--neon-yellow)}
+.detail .discord-btn{background:#5865F2;color:#fff;box-shadow:0 0 12px #5865F2}
+
+/* ***** ABOUT ME (big, bright, TALL) ***** -->
+.about-me{background:#111;padding:80px 20px 120px;text-align:center}
+.about-me h3{font-size:2.5rem;margin-bottom:25px;color:var(--neon-blue);text-shadow:0 0 10px var(--neon-blue)}
+.about-me p{font-size:1.4rem;line-height:1.8;margin-bottom:20px;color:var(--neon-pink);text-shadow:0 0 6px var(--neon-pink)}
+.more-pets-line{font-size:1.5rem;color:var(--neon-yellow);margin-top:20px;text-shadow:0 0 6px var(--neon-yellow)}
+.adopt-bottom{font-size:3rem;font-weight:900;color:var(--neon-pink);letter-spacing:4px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<!-- ***** SITE HEADER (hides when pet opened) ***** -->
+<header id="site-header"><h1>Rocky Sales</h1></header>
+
+<!-- ***** CARDS (button-style, no scroll between) ***** -->
+<div id="cards-area">
+  <!-- Frost Dragon -->
+  <div class="card frost" onclick="showDetail('frost-detail')">
+    <div class="card-img frost-dragon"></div>
+    <div class="card-label">
+      <h3>Frost Dragon</h3>
+      <div class="price">$100</div>
+    </div>
+  </div>
+
+  <!-- Neon Shadow Dragon -->
+  <div class="card neon" onclick="showDetail('neon-detail')">
+    <div class="card-img neon-shadow"></div>
+    <div class="card-label">
+      <h3>Neon Shadow Dragon</h3>
+      <div class="price">$380</div>
+    </div>
+  </div>
+
+  <!-- Giraffe -->
+  <div class="card giraffe" onclick="showDetail('giraffe-detail')">
+    <div class="card-img giraffe"></div>
+    <div class="card-label">
+      <h3>Giraffe</h3>
+      <div class="price" style="color:#000">$150</div>
+    </div>
+  </div>
+</div>
+
+<!-- ***** DETAIL PAGES (full-screen popup) ***** -->
+<!-- Frost -->
+<section id="frost-detail" class="detail frost-detail">
+  <div class="frost-snow"></div>
+  <h2>❄️ Frost Dragon – Winter Legend</h2>
+  <p>Hatch-date: December 2019 • Original Robux: 1,000<br>Limited Christmas pet—icy breath, crystal wings. High demand = high value.</p>
+  <div class="trust">
+    <span class="badge">✓ 1,200+ successful trades</span>
+    <span class="badge">✓ Cash App accepted</span>
+    <span class="badge">✓ Middle-man verified</span>
+  </div>
+  <button class="buy-btn" onclick="openCashApp(100)">Buy Frost Dragon – $100</button>
+  <a href="https://discord.com/users/rockythebells2" target="_blank"><button class="discord-btn">Chat on Discord</button></a>
+  <button class="close-btn" onclick="closeDetail()">← Back</button>
+</section>
+
+<!-- Neon -->
+<section id="neon-detail" class="detail neon-detail">
+  <span class="bat">🦇</span><span class="bat" style="animation-delay:3s;">🦇</span><span class="bat" style="animation-delay:6s;">🦇</span>
+  <h2>🕸️ Neon Shadow Dragon – Halloween Phantom</h2>
+  <p>Hatch-date: October 2019 • Original Robux: 1,000 (×4 for neon)<br>Glowing purple nebula veins, shadow aura. Rare Halloween icon.</p>
+  <div class="trust">
+    <span class="badge">✓ 1,200+ successful trades</span>
+    <span class="badge">✓ Cash App accepted</span>
+    <span class="badge">✓ Middle-man verified</span>
+  </div>
+  <button class="buy-btn" onclick="openCashApp(380)">Buy Neon Shadow – $380</button>
+  <a href="https://discord.com/users/rockythebells2" target="_blank"><button class="discord-btn">Chat on Discord</button></a>
+  <button class="close-btn" onclick="closeDetail()">← Back</button>
+</section>
+
+<!-- Giraffe -->
+<section id="giraffe-detail" class="detail giraffe-detail">
+  <span class="petal">🌸</span><span class="petal" style="left:20%;animation-delay:2s;">🌺</span><span class="petal" style="left:80%;animation-delay:4s;">🌼</span>
+  <h2>🌷 Giraffe – Spring Spectacle</h2>
+  <p><strong>Limited-time safari release (July 2019) – NOT sold for Robux.</strong><br>Extremely rare; only a handful exist. Tallest pet in-game, safari royalty.</p>
+  <div class="trust">
+    <span class="badge">✓ 1,200+ successful trades</span>
+    <span class="badge">✓ Cash App accepted</span>
+    <span class="badge">✓ Middle-man verified</span>
+  </div>
+  <button class="buy-btn" onclick="openCashApp(150)">Buy Giraffe – $150</button>
+  <a href="https://discord.com/users/rockythebells2" target="_blank"><button class="discord-btn">Chat on Discord</button></a>
+  <button class="close-btn" onclick="closeDetail()">← Back</button>
+</section>
+
+<!-- ***** ABOUT ME (big, bright, TALL) ***** -->
+<div class="about-me">
+  <h3>Who I am</h3>
+  <p>Hey! I’m a busy builder who’s ready to sell my entire Adopt-Me collection so I can fund my own Roblox game. I’m super talkative, 100 % trustworthy, and I only keep <strong>ONE of each pet</strong>. Please grab just one at a time so everyone gets a shot – when it’s gone, it’s gone! (I can put your name on the wall if you’d like the credit.)</p>
+  <p class="more-pets-line">Want other pets? <strong>DM me on Discord</strong> – I’ll quote you prices!</p>
+  <div class="adopt-bottom">ADOPT ME</div>
+</div>
+
+<script>
+function showDetail(id){
+  document.getElementById(id).classList.add('active');
+  document.getElementById('site-header').style.display='none'; // hide title
+}
+function closeDetail(){
+  document.querySelectorAll('.detail').forEach(p=>p.classList.remove('active'));
+  document.getElementById('site-header').style.display='block'; // show title
+}
+function openCashApp(amount){
+  window.open('https://cash.app/$ChristianYepez4/'+amount,'_blank');
+}
+</script>
+</body>
+</html>
